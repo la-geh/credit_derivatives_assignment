@@ -6,6 +6,7 @@ Created: November 2026
 ---------------------------------------------------------
 """
 import matplotlib.pyplot as plt
+from functions import cds
 from functions.nss import nss
 
 
@@ -52,6 +53,112 @@ def plot_zero_vs_swap(T_all, zero_cc, years, S, T, r, save_path):
     ax.set_xlabel("Maturity (years)")
     ax.set_ylabel("Rate (%)")
     ax.set_title("Zero rates vs. swap rates")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+def plot_cds_spreads(mat, spreads, names, save_path):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for j, name in enumerate(names):
+        ax.plot(mat, spreads[:, j] * 1e4, marker="o", markersize=4, label=name)
+    ax.set_xlabel("Maturity (years)")
+    ax.set_ylabel("CDS spread (bp)")
+    ax.set_title("CDS spread curves (19/11/2026)")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+
+def plot_intensities(mat, lam_table, save_path):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    edges = [0.0] + list(mat)
+    for name in lam_table.columns:
+        lam = lam_table[name].to_numpy()
+        ax.stairs(lam, edges, label=name, linewidth=1.5, baseline=None)
+    ax.set_xlabel("Maturity (years)")
+    ax.set_ylabel("Default intensity λ (%)")
+    ax.set_title("Bootstrapped piecewise-constant default intensities")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+
+def plot_default_probabilities(t_plot, default_curves, save_path):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for name, curve in default_curves.items():
+        ax.plot(t_plot, curve * 100, label=name)
+    ax.set_xlabel("Maturity (years)")
+    ax.set_ylabel("Q(τ ≤ t) (%)")
+    ax.set_title("Risk-neutral default probabilities")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+def plot_cds_history(cds, save_path):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    daily = cds.asfreq("B")
+    for name in daily.columns:
+        ax.plot(daily.index, daily[name], linewidth=1.2, label=name)
+    ax.set_xlabel("Date")
+    ax.set_ylabel("5Y CDS spread (bp)")
+    ax.set_title("5Y CDS spreads of the pool")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+
+def plot_correlation(C, names, save_path):
+    fig, ax = plt.subplots(figsize=(6.5, 5.5))
+    im = ax.imshow(C, cmap="RdPu", vmin=0, vmax=1)
+    ax.set_xticks(range(len(names)), names, rotation=30, ha="right")
+    ax.set_yticks(range(len(names)), names)
+    for i in range(len(names)):
+        for j in range(len(names)):
+            ax.text(j, i, f"{C[i, j]:.2f}", ha="center", va="center",
+                    color="white" if C[i, j] > 0.6 else "black")
+    fig.colorbar(im, label="Correlation")
+    ax.set_title("Fitted Gaussian copula correlation matrix")
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+
+def plot_convergence(n, fv, half_width, fv_exact, save_path):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(n, fv, label="Monte Carlo")
+    ax.fill_between(n, fv - half_width, fv + half_width, alpha=0.25, label="95% confidence interval")
+    ax.axhline(fv_exact, color="black", linestyle="--", linewidth=1, label="Gaussian CDF (no simulation)")
+    ax.set_xscale("log")
+    ax.set_xlabel("Number of simulations")
+    ax.set_ylabel("Fair value (EUR)")
+    ax.set_title("Convergence of the Monte Carlo fair value")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=200)
+    plt.close()
+
+
+def plot_mc_rate(n_grid, rmse, slopes, save_path):
+    _, ax = plt.subplots(figsize=(8, 5))
+    for method in rmse:
+        ax.loglog(n_grid, rmse[method], marker="o", markersize=4,
+                  label=f"{method} (slope {slopes[method]:.2f})")
+    ref = rmse["Plain"][0] * (n_grid / n_grid[0]) ** (-0.5)
+    ax.loglog(n_grid, ref, color="black", linestyle="--", linewidth=1, label="Theory: slope -0.50")
+    ax.set_xlabel("Number of simulations N")
+    ax.set_ylabel("RMSE of the fair value (EUR)")
+    ax.set_title("Monte Carlo convergence rate")
     ax.legend()
     ax.grid(alpha=0.3)
     plt.tight_layout()
