@@ -44,4 +44,4 @@ def sse(params, T, r):
         float: The sum of squared errors between model and market rates.
     """
     model = nss(T, *params)
-    return np.sum((model - r) ** 2)
+    return np.sum(((model - r) * 1e4) ** 2)
