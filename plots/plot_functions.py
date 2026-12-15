@@ -153,18 +153,18 @@ def plot_convergence(n, fv, half_width, fv_exact, save_path):
     plt.close()
 
 
-def plot_mc_rate(n_grid, rmse, slopes, save_path):
-    _, ax = plt.subplots(figsize=(8, 5))
-    for method in rmse:
-        ax.loglog(n_grid, rmse[method], marker="o", markersize=4,
-                  label=f"{method} (slope {slopes[method]:.2f})")
-    ref = rmse["Plain"][0] * (n_grid / n_grid[0]) ** (-0.5)
-    ax.loglog(n_grid, ref, color="black", linestyle="--", linewidth=1, label="Theory: slope -0.50")
-    ax.set_xlabel("Number of simulations N")
-    ax.set_ylabel("RMSE of the fair value (EUR)")
-    ax.set_title("Monte Carlo convergence rate")
-    ax.legend()
-    ax.grid(alpha=0.3)
-    plt.tight_layout()
-    plt.savefig(save_path, dpi=200)
-    plt.close()
+#def plot_mc_rate(n_grid, rmse, slopes, save_path):
+#    _, ax = plt.subplots(figsize=(8, 5))
+#    for method in rmse:
+#        ax.loglog(n_grid, rmse[method], marker="o", markersize=4,
+#                  label=f"{method} (slope {slopes[method]:.2f})")
+#    ref = rmse["Plain"][0] * (n_grid / n_grid[0]) ** (-0.5)
+#    ax.loglog(n_grid, ref, color="black", linestyle="--", linewidth=1, label="Theory: slope -0.50")
+#    ax.set_xlabel("Number of simulations N")
+#    ax.set_ylabel("RMSE of the fair value (EUR)")
+#    ax.set_title("Monte Carlo convergence rate")
+#    ax.legend()
+#    ax.grid(alpha=0.3)
+#    plt.tight_layout()
+#    plt.savefig(save_path, dpi=200)
+#    plt.close()
