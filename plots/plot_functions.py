@@ -9,6 +9,10 @@ import matplotlib.pyplot as plt
 from functions import cds
 from functions.nss import nss
 
+# same colours for all figures
+plt.rcParams["axes.prop_cycle"] = plt.cycler(
+    color=["#14613F", "#D9A441", "#5FAE7B", "#C4622D", "#8A8F98", "#2B2D2F"])
+
 
 def plot_nss_fit(T, r, T_full, params, save_path):
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 7), sharex=True,
@@ -119,7 +123,7 @@ def plot_cds_history(cds, save_path):
 
 def plot_correlation(C, names, save_path):
     fig, ax = plt.subplots(figsize=(6.5, 5.5))
-    im = ax.imshow(C, cmap="RdPu", vmin=0, vmax=1)
+    im = ax.imshow(C, cmap="Greens", vmin=0, vmax=1)
     ax.set_xticks(range(len(names)), names, rotation=30, ha="right")
     ax.set_yticks(range(len(names)), names)
     for i in range(len(names)):
