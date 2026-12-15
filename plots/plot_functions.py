@@ -141,7 +141,7 @@ def plot_convergence(n, fv, half_width, fv_exact, save_path):
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(n, fv, label="Monte Carlo")
     ax.fill_between(n, fv - half_width, fv + half_width, alpha=0.25, label="95% confidence interval")
-    ax.axhline(fv_exact, color="black", linestyle="--", linewidth=1, label="Gaussian CDF (no simulation)")
+    ax.axhline(fv_exact, color="black", linestyle="--", linewidth=1, label="Gaussian CDF (numerical integration)")
     ax.set_xscale("log")
     ax.set_xlabel("Number of simulations")
     ax.set_ylabel("Fair value (EUR)")
