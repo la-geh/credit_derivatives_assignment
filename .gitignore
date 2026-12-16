@@ -224,5 +224,5 @@ __marimo__/
 
 *.csv
 *.xlsx
-*.png.DS_Store
+*.DS_Store
 *.png
