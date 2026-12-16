@@ -11,7 +11,7 @@ Python code for the assignment of the course *Credit and Weather Derivatives*
 | 2 | Default probabilities from CDS spreads | Bootstrap of piecewise-constant default intensities for six companies | `scripts/2_default_probabilities.py` | `cds.py` |
 | 3 | Multiname credit derivative | Gaussian copula fitted to CDS spreads, Monte Carlo pricing with constant hazard rates | `scripts/3_multiname_derivative.py` | `copula.py` |
 
-## Main results (19/11/2026)
+## Main results
 
 - **Assignment 1:** the NSS curve fits the market rates with a root mean squared error of 2.7 bp; P(0,10) = 0.710 and P(0,30) = 0.391.
 - **Assignment 2:** 5-year default probabilities range from 3.9% (Banco Santander) to 15.9% (Schaeffler).
