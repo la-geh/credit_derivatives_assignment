@@ -18,9 +18,8 @@ from scipy.optimize import minimize
 
 # --- LOAD CUSTOM FUNCTIONS -----------------------------
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from functions.nss import nss
+from functions.nss import nss, bootstrap
 from functions.helper_functions import convert_years, sse
-from functions.bootstrap import bootstrap
 from plots.plot_functions import plot_nss_fit, plot_discount_curve, plot_zero_vs_swap
 
 

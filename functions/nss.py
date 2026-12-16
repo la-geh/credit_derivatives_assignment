@@ -1,6 +1,7 @@
 """
 ---------------------------------------------------------
-Nelson-Siegel-Svensson (NSS) model function.
+Functions for the zero-coupon bond curve: Nelson-Siegel-Svensson (NSS) model
+for the swap rates and bootstrap of the discount factors from par swap rates.
 Authors: lageh
 Created: November 2026
 ---------------------------------------------------------
@@ -35,3 +36,19 @@ def nss(T, b0, b1, b2, b3, tau1, tau2):
             + b1 * f1
             + b2 * (f1 - np.exp(-T / tau1))
             + b3 * (f2 - np.exp(-T / tau2)))
+
+
+def bootstrap(S):
+    """
+    Parameters
+    ----------
+    S : array-like, shape (n,): Annual par swap rates for consecutive maturities (S_1, ..., S_n).
+
+    Returns
+    -------
+    P : numpy.ndarray, shape (n,): Discount factors P(0,1), ..., P(0,n).
+    """
+    P = np.zeros(len(S))
+    for n in range(len(S)):
+        P[n] = (1 - S[n] * P[:n].sum()) / (1 + S[n])
+    return P
